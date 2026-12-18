@@ -4,13 +4,13 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo 'Building ShopSphere project'
+                echo 'Building ShopSphere'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'ShopSphere test completed'
+                echo 'Testing ShopSphere'
             }
         }
 
