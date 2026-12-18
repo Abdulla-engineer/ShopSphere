@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopSphere - Online Shopping</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #2563eb;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .product {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            width: 250px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ShopSphere</h1>
+    <p>Your Online Shopping Store</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Cart (<span id="cart-count">0</span>)</a>
+</nav>
+
+<div class="container">
+    <h2>Welcome to ShopSphere!</h2>
+    <p>Discover amazing products at great prices.</p>
+
+    <div class="product">
+        <h3>Wireless Headphones</h3>
+        <p>Price: ₹999</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+</div>
+
+<script>
+let cartCount = 0;
+
+function addToCart() {
+    cartCount++;
+    document.getElementById("cart-count").innerText = cartCount;
+    alert("Product added to cart!");
+}
+</script>
+</body>
+</html>
