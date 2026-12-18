@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -27,12 +28,28 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy to AWS EC2') {
             steps {
-                echo 'Deploying ShopSphere'
-                sh 'docker stop shopsphere-container || true'
-                sh 'docker rm shopsphere-container || true'
-                sh 'docker run -d -p 8080:80 --name shopsphere-container shopsphere'
+                withCredentials([sshUserPrivateKey(
+                    credentialsId: 'ec2-ssh-key',
+                    keyFileVariable: 'SSH_KEY',
+                    usernameVariable: 'SSH_USER'
+                )]) {
+                    sh '''
+                        apt-get update
+                        apt-get install -y openssh-client
+
+                        ssh -o StrictHostKeyChecking=accept-new \
+                            -i "$SSH_KEY" \
+                            "$SSH_USER@3.25.168.134" \
+                            'set -e
+                             cd ~/ShopSphere
+                             git pull origin main
+                             sudo docker build -t shopsphere .
+                             sudo docker rm -f shopsphere-ec2 || true
+                             sudo docker run -d --name shopsphere-ec2 -p 80:80 shopsphere'
+                    '''
+                }
             }
         }
     }
